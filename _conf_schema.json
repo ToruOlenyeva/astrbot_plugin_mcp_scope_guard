@@ -1,0 +1,64 @@
+{
+  "default_policy": {
+    "description": "默认会话的 MCP 策略",
+    "type": "string",
+    "default": "allow_all",
+    "options": [
+      "allow_all",
+      "allow_list",
+      "deny_all"
+    ],
+    "labels": [
+      "放行全部 MCP",
+      "仅允许下方默认 MCP 列表",
+      "禁用全部 MCP"
+    ],
+    "hint": "当会话未命中下方任何规则时的默认行为：allow_all=放行全部 MCP（默认，不破坏现有配置）；allow_list=仅暴露「默认允许的 MCP 列表」中的服务；deny_all=禁用全部 MCP。"
+  },
+  "default_mcps": {
+    "description": "默认允许的 MCP 列表",
+    "type": "list",
+    "default": [],
+    "hint": "仅在默认策略选「仅允许下方默认 MCP 列表」时生效；填写 AstrBot MCP 页中的服务器名称。留空表示默认不给任何 MCP。"
+  },
+  "session_rules": {
+    "description": "按会话指定 MCP 规则",
+    "type": "template_list",
+    "default": [],
+    "hint": "按顺序从上到下匹配，命中第一条规则后该会话仅可使用该规则指定的 MCP，其他未列出的 MCP 自动隐藏。",
+    "templates": {
+      "session_route": {
+        "name": "会话 MCP 规则",
+        "hint": "为指定会话 UMO（支持 * 通配符）绑定允许使用的 MCP 服务器列表",
+        "display_item": "name",
+        "hide_hint_in_list": true,
+        "items": {
+          "name": {
+            "description": "备注",
+            "type": "string",
+            "default": "",
+            "hint": "便于自己在列表中辨认，例如：管理员私聊 / 运维群"
+          },
+          "umo": {
+            "description": "会话 UMO（支持通配符）",
+            "type": "string",
+            "default": "",
+            "hint": "在目标会话发送 /sid 可查看 UMO，支持精确匹配或 * 通配符（如 platform:GroupMessage:*）"
+          },
+          "mcps": {
+            "description": "允许使用的 MCP 列表",
+            "type": "list",
+            "default": [],
+            "hint": "填写允许该会话使用的 MCP 服务器名称；留空表示该会话禁用全部 MCP。"
+          },
+          "require_admin": {
+            "description": "仅管理员触发时生效",
+            "type": "bool",
+            "default": true,
+            "hint": "开启后仅管理员发言会命中此规则；普通成员自动跳过本条继续向下匹配或回落到默认策略。"
+          }
+        }
+      }
+    }
+  }
+}

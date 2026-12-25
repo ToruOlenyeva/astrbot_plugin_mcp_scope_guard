@@ -1,0 +1,17 @@
+name: astrbot_plugin_mcp_scope_guard
+display_name: MCP Scope Guard
+short_desc: 按会话 UMO 路由并隔离不同聊天窗口可用的 MCP 服务器，支持通配符与管理员门控
+desc: 零额外依赖的 AstrBot MCP 会话隔离与路由插件：支持默认策略（放行全部 / 仅默认列表 / 禁用全部）与按会话 UMO（支持通配符）的有序规则列表，支持仅管理员触发门控与 /mcp_scope 零 Token 实时诊断，源码零预填个人配置，开箱即用。
+help: 在插件配置页设置默认策略，并按会话 UMO（支持通配符）添加规则即可为不同私聊或群聊指定各自的 MCP；管理员可发送 /mcp_scope 或 /mcp_scope member 进行零 Token 诊断。
+version: 2.0.1
+author: ToruOlenyeva
+repo: https://github.com/ToruOlenyeva/astrbot_plugin_mcp_scope_guard
+astrbot_version: ">=4.11.0"
+category: security
+tags:
+  - MCP
+  - Security
+  - Isolation
+  - Guard
+  - Scope
+  - Routing
